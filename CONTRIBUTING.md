@@ -10,7 +10,7 @@ tests, documentation, and integrations built on this package.
 |---|---|
 | Report a bug in this package | Open an issue with the *Bug report* template |
 | Suggest an improvement or a new feature | Open an issue with the *Feature request* template |
-| Report a wrong, missing or misplaced place name | Open a *Data correction* issue in the `tanzania-geo-data` repository |
+| Report a wrong, missing or misplaced place name | Open a _Data correction_ issue in [tanzania-geo-data](https://github.com/TanzaniaDevKit/tanzania-geo-data/issues/new/choose) |
 | Fix or add something yourself | Open a pull request; the sections below say what it needs |
 | Report a security problem | Follow [SECURITY.md](SECURITY.md); do not open a public issue |
 
@@ -104,7 +104,7 @@ A release is a deliberate step taken by a maintainer. Nothing publishes on its o
 
 1. The data license is resolved in the data repository.
 2. Replace `LICENSE`, which is a placeholder, with the chosen license.
-3. In `pubspec.yaml`, remove `publish_to: none` and add the `repository` field.
+3. In `pubspec.yaml`, remove `publish_to: none`.
 4. Set the version in `pubspec.yaml` and `TanzaniaGeo.version`, date its section
    in `CHANGELOG.md`, and remove the "not published" notice from `README.md`.
 5. `dart run tool/check.dart --web`, then

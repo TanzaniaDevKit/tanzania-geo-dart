@@ -45,8 +45,7 @@ void main(List<String> arguments) {
     if (RegExp(r'^publish_to:\s*none', multiLine: true).hasMatch(pubspec))
       'pubspec.yaml still says "publish_to: none"',
     if (!RegExp(r'^repository:\s*\S', multiLine: true).hasMatch(pubspec))
-      'pubspec.yaml has no "repository" field: the source repository does '
-          'not exist yet',
+      'pubspec.yaml has no "repository" field',
     if (read('README.md').contains('not published to pub.dev'))
       'README.md still carries the "not published" status notice',
   ];

@@ -162,9 +162,9 @@ void main() {
     }
     final size = RegExp(r'Total compressed archive size: (.+?)\.\s')
         .firstMatch(dryRun)?[1];
-    // The one remark that is expected for now: the source repository does not
-    // exist yet, so pubspec.yaml cannot name it. tool/check_release.dart
-    // refuses a release until it does. Any other remark fails this check.
+    // Pub asks for a "homepage" or "repository" field. pubspec.yaml names the
+    // repository, so no remark is expected; tool/check_release.dart refuses a
+    // release if the field is ever removed. Any other remark fails this check.
     final hasRepository =
         RegExp(r'^repository:', multiLine: true).hasMatch(pubspec);
     final remarks = [

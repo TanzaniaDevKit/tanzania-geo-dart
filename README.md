@@ -3,8 +3,9 @@
 **Geographical data made simple.** Tanzania's regions, districts and wards as an
 offline lookup library for Dart and Flutter.
 
-Part of **TanzaniaGeo**, a free, community-driven developer project that provides
-consistent, developer-friendly geographical data for Tanzania. Created by Fikiri SM.
+Part of [**TanzaniaGeo**](https://github.com/TanzaniaDevKit), a free,
+community-driven developer project that provides consistent, developer-friendly
+geographical data for Tanzania. Created by Fikiri SM.
 
 - 31 regions, 154 districts, 4,080 wards, embedded in the package
 - Pure Dart with no dependencies: no Flutter plugin, no assets to declare, no
@@ -14,7 +15,7 @@ consistent, developer-friendly geographical data for Tanzania. Created by Fikiri
 - The same answers as the JavaScript, Python and PHP SDKs
 
 > **Status: 0.1.0 draft — not published to pub.dev.** Until the first release,
-> install it from a clone of this repository; see [Install](#install).
+> install it from GitHub; see [Install](#install).
 >
 > This package provides **offline lookup**. It is not government verification or
 > an official register of administrative areas; see
@@ -22,20 +23,22 @@ consistent, developer-friendly geographical data for Tanzania. Created by Fikiri
 
 ## Install
 
-`tanzania_geo` is not on pub.dev yet. Until its first release, depend on a clone
-of this repository. In `pubspec.yaml`:
+`tanzania_geo` is not on pub.dev yet. Until its first release, depend on the
+GitHub repository. In `pubspec.yaml`:
 
 ```yaml
 dependencies:
   tanzania_geo:
-    path: ../tanzania-geo-dart
+    git:
+      url: https://github.com/TanzaniaDevKit/tanzania-geo-dart.git
 ```
 
 ```bash
 dart pub get        # or: flutter pub get
 ```
 
-After the first release the command will be:
+That uses the current `main` branch. After the first release the command will
+be:
 
 ```bash
 dart pub add tanzania_geo        # or: flutter pub add tanzania_geo
@@ -368,7 +371,7 @@ The minimum is Dart 3.0, which shipped with Flutter 3.10.
 ## Data and versions
 
 This package embeds one release of the canonical TanzaniaGeo dataset, which is
-maintained in the `tanzania-geo-data` repository.
+maintained in the [tanzania-geo-data](https://github.com/TanzaniaDevKit/tanzania-geo-data) repository.
 
 | Package | Dataset | API contract |
 |---|---|---|
@@ -383,7 +386,7 @@ info.recordCounts.wards;    // 4080
 TanzaniaGeo.version;        // '0.1.0', the package itself
 ```
 
-Every TanzaniaGeo SDK implements the same API contract (`docs/api-contract.md`
+Every TanzaniaGeo SDK implements the same API contract ([`docs/api-contract.md`](https://github.com/TanzaniaDevKit/tanzania-geo-data/blob/main/docs/api-contract.md)
 in the data repository) and passes the same 433 shared test cases, so a query
 gives the same answer in Dart, JavaScript, Python and PHP.
 
@@ -401,8 +404,9 @@ into the package.
 | `wards.json` | `b754fc7f8f15e4413109e0a5a2e6039e206ab8fe680a135da4eedf872abfb32b` |
 
 Data problems (a misspelled, missing or misplaced ward) are fixed in the
-dataset, not here. Please report them to the `tanzania-geo-data` repository
-with its *Data correction* issue template.
+dataset, not here. Please report them to the
+[tanzania-geo-data](https://github.com/TanzaniaDevKit/tanzania-geo-data/issues/new/choose) repository with its
+_Data correction_ issue template.
 
 ## About the data
 
@@ -415,7 +419,8 @@ software applications.
 TanzaniaGeo is an independent community project. NBS does not endorse, own,
 maintain or sponsor it, and the records have not been checked one by one against
 a current official list. Open data-quality questions are listed in
-`docs/data-quality.md` in the `tanzania-geo-data` repository.
+[`docs/data-quality.md`](https://github.com/TanzaniaDevKit/tanzania-geo-data/blob/main/docs/data-quality.md) in the
+`tanzania-geo-data` repository.
 
 ## Limitations
 
@@ -446,6 +451,18 @@ with the other SDKs.
 edited by hand. Everything under `lib/src` is private to the package and may
 change in any release; import `package:tanzania_geo/tanzania_geo.dart` only.
 
+## TanzaniaGeo repositories
+
+| Repository | What it is |
+|---|---|
+| [tanzania-geo-data](https://github.com/TanzaniaDevKit/tanzania-geo-data) | The canonical dataset, the API contract and the cross-SDK checks |
+| [tanzania-geo-js](https://github.com/TanzaniaDevKit/tanzania-geo-js) | JavaScript and TypeScript SDK |
+| [tanzania-geo-python](https://github.com/TanzaniaDevKit/tanzania-geo-python) | Python SDK |
+| [tanzania-geo-php](https://github.com/TanzaniaDevKit/tanzania-geo-php) | PHP SDK |
+| [tanzania-geo-laravel](https://github.com/TanzaniaDevKit/tanzania-geo-laravel) | Laravel integration |
+| [tanzania-geo-dart](https://github.com/TanzaniaDevKit/tanzania-geo-dart) | Dart and Flutter SDK |
+| [tanzania-geo-docs](https://github.com/TanzaniaDevKit/tanzania-geo-docs) | Documentation and data explorer |
+
 ## Contributing
 
 TanzaniaGeo is a community project: corrections, improvements, tests,
@@ -459,12 +476,12 @@ where each kind of change belongs.
 Nothing is published automatically, and nothing has been published yet.
 `pubspec.yaml` says `publish_to: none`, which makes `dart pub publish` refuse,
 and `dart run tool/check_release.dart` lists what the first release needs: the
-data license, the package license, and the source repository's address. See
+data license and the package license. See
 [CONTRIBUTING.md](CONTRIBUTING.md#releasing).
 
 ## License
 
 Not yet granted. TanzaniaGeo is a free, community-driven project; a software
 license (MIT is proposed) and the terms for the data are still to be assigned.
-Their status is recorded in `LICENSING.md` in the `tanzania-geo-data`
-repository. The `LICENSE` file in this package says the same.
+Their status is recorded in [`LICENSING.md`](https://github.com/TanzaniaDevKit/tanzania-geo-data/blob/main/LICENSING.md) in
+the `tanzania-geo-data` repository. The `LICENSE` file in this package says the same.

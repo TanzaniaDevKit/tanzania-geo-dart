@@ -3,6 +3,8 @@ description: >-
   Tanzania's regions, districts and wards as an offline lookup library for
   Dart and Flutter. Pure Dart: no dependencies, no plugin, no platform code.
 version: 0.1.0
+repository: https://github.com/TanzaniaDevKit/tanzania-geo-dart
+issue_tracker: https://github.com/TanzaniaDevKit/tanzania-geo-dart/issues
 
 # Not published yet. The data and software licenses have not been assigned; see
 # README.md and LICENSE. `dart pub publish` refuses while this line is here, and
