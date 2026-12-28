@@ -1,0 +1,16 @@
+# What `dart pub publish` leaves out. The published package is the library, the
+# pure Dart example and the documents a user needs; nothing else.
+.dart_tool/
+pubspec.lock
+/doc/api/
+/build/
+/coverage/
+.DS_Store
+/.github/
+/data/
+/test/
+/tool/
+/example/flutter_app/
+/CODE_OF_CONDUCT.md
+/CONTRIBUTING.md
+/SECURITY.md

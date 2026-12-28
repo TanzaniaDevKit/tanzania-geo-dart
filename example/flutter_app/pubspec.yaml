@@ -1,0 +1,25 @@
+name: tanzania_geo_example
+description: An address form and a place search built on tanzania_geo.
+publish_to: none
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.14.2
+
+dependencies:
+  flutter:
+    sdk: flutter
+  material_ui: ^1.1.0
+  tanzania_geo:
+    path: ../..
+
+dev_dependencies:
+  crypto: ^3.0.3
+  flutter_lints: ^6.0.0
+  flutter_test:
+    sdk: flutter
+  integration_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true

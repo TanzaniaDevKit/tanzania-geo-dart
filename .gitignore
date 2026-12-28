@@ -1,0 +1,13 @@
+.dart_tool/
+pubspec.lock
+/doc/api/
+/build/
+/coverage/
+.DS_Store
+
+# Local environment and editor files
+.env
+.env.*
+.idea/
+.vscode/
+*.log

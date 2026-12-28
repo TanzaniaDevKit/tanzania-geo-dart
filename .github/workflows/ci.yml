@@ -1,0 +1,83 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Tests (Dart ${{ matrix.sdk }}, ${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest]
+        # 3.0 is the minimum in pubspec.yaml. Keep it here for as long as it is.
+        sdk: ["3.0", "3.3", "3.5", "3.8", "3.11", stable]
+        include:
+          - os: macos-latest
+            sdk: stable
+          - os: windows-latest
+            sdk: stable
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dart-lang/setup-dart@v1
+        with:
+          sdk: ${{ matrix.sdk }}
+      - run: dart pub get
+      - name: Vendored dataset matches its checksums; generated sources are current
+        run: |
+          dart run tool/sync_data.dart --verify
+          dart run tool/generate_data.dart --check
+      - name: Static analysis
+        run: dart analyze --fatal-infos
+      - name: Unit, contract and integrity tests
+        run: dart test
+      - name: The example compiles to a native executable and runs
+        shell: bash
+        run: |
+          dart compile exe example/main.dart -o example-tour.exe
+          ./example-tour.exe
+
+  quality:
+    name: Format, documentation, package and browsers
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dart-lang/setup-dart@v1
+        with:
+          sdk: stable
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: dart pub get
+      - name: Every check, including the tests in Chrome as JavaScript and WebAssembly
+        run: dart run tool/check.dart --web
+      - name: Tests on Node.js
+        run: dart test -p node
+      - name: Injected faults are all caught by the tests
+        run: dart run tool/fault_injection.dart
+
+  flutter:
+    name: Flutter example (widget tests, VM and Chrome)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+      - name: Analyse and test the example application
+        working-directory: example/flutter_app
+        run: |
+          flutter pub get
+          flutter analyze
+          flutter test
+          flutter test --platform chrome test/address_form_test.dart

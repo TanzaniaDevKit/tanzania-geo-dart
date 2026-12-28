@@ -1,0 +1,27 @@
+name: tanzania_geo
+description: >-
+  Tanzania's regions, districts and wards as an offline lookup library for
+  Dart and Flutter. Pure Dart: no dependencies, no plugin, no platform code.
+version: 0.1.0
+
+# Not published yet. The data and software licenses have not been assigned; see
+# README.md and LICENSE. `dart pub publish` refuses while this line is here, and
+# `dart run tool/check_release.dart` lists what the first release needs.
+publish_to: none
+
+topics:
+  - tanzania
+  - geography
+  - locations
+  - address
+  - offline
+
+environment:
+  sdk: ^3.0.0
+
+# No dependencies, on purpose. `dart run tool/check_package.dart` fails if one is added.
+
+dev_dependencies:
+  crypto: ^3.0.3
+  lints: ">=2.1.0 <7.0.0"
+  test: ^1.24.0

@@ -1,0 +1,23 @@
+NO LICENSE HAS BEEN GRANTED
+
+This file is a placeholder. It is not a license.
+
+tanzania_geo is part of TanzaniaGeo, a free, community-driven developer project
+created by Fikiri SM. A license has not been assigned to it yet. Until this file
+is replaced by the text of a real license, the terms on which the software and
+the data in this package may be used, copied, modified or distributed have not
+been set.
+
+Two separate things have to be settled first, and their status is recorded in
+LICENSING.md in the tanzania-geo-data repository:
+
+1. The data. The package embeds a dataset of Tanzania's regions, districts and
+   wards that was compiled by consulting geographical information published in
+   National Bureau of Statistics (NBS) books and publications. The terms for
+   redistributing that information have not been verified yet.
+
+2. The software. MIT is proposed for the code, and has not been assigned.
+
+The two will be licensed separately and stated separately. Nothing here should
+be read as a claim that the data is official, or endorsed by NBS or any other
+authority.

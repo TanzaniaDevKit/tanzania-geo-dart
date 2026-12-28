@@ -1,0 +1,50 @@
+name: Publish
+
+# Runs only when a person pushes a version tag (v0.1.0). Uses pub.dev automated
+# publishing (OIDC): there is no pub.dev credential in this repository.
+#
+# Three things stop an accidental release, and each is removed deliberately by
+# the maintainer for the first one (see CONTRIBUTING.md, "Releasing"):
+#   1. pubspec.yaml says "publish_to: none", so "dart pub publish" refuses.
+#   2. tool/check_release.dart fails while the license is a placeholder.
+#   3. pub.dev accepts uploads from this workflow only after automated
+#      publishing has been enabled for the package on its admin page.
+
+on:
+  push:
+    tags: ["v[0-9]+.[0-9]+.[0-9]+*"]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dart-lang/setup-dart@v1
+        with:
+          sdk: stable
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: dart pub get
+      - name: Release is permitted and the tag matches the package version
+        run: dart run tool/check_release.dart "$GITHUB_REF_NAME"
+      - name: All checks
+        run: dart run tool/check.dart --web
+
+  publish:
+    needs: verify
+    runs-on: ubuntu-latest
+    environment: pub.dev
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dart-lang/setup-dart@v1
+        with:
+          sdk: stable
+      - run: dart pub get
+      - name: Publish to pub.dev
+        run: dart pub publish --force
