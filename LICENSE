@@ -1,23 +1,21 @@
-NO LICENSE HAS BEEN GRANTED
+MIT License
 
-This file is a placeholder. It is not a license.
+Copyright (c) 2026 Fikiri SM
 
-tanzania_geo is part of TanzaniaGeo, a free, community-driven developer project
-created by Fikiri SM. A license has not been assigned to it yet. Until this file
-is replaced by the text of a real license, the terms on which the software and
-the data in this package may be used, copied, modified or distributed have not
-been set.
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
 
-Two separate things have to be settled first, and their status is recorded in
-LICENSING.md in the tanzania-geo-data repository:
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
 
-1. The data. The package embeds a dataset of Tanzania's regions, districts and
-   wards that was compiled by consulting geographical information published in
-   National Bureau of Statistics (NBS) books and publications. The terms for
-   redistributing that information have not been verified yet.
-
-2. The software. MIT is proposed for the code, and has not been assigned.
-
-The two will be licensed separately and stated separately. Nothing here should
-be read as a claim that the data is official, or endorsed by NBS or any other
-authority.
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

@@ -59,7 +59,7 @@ void main() {
       // SHA-256 of data/lock.json in tanzania-geo-js, -python and -php.
       expect(
         sha256OfFile('lock.json'),
-        '74964ce64aaff212110943a3289edc8328f30c00ab1b6438b594d7d0450700ec',
+        '4af9d04aaa502df77564d3016fa526eb5b2e72e3300707e0582a398da73b1b10',
       );
     });
 

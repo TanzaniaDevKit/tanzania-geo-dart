@@ -20,6 +20,7 @@ final String root = File.fromUri(Platform.script).parent.parent.path;
 /// The whole published package. Anything else in the archive is a mistake.
 const expectedFiles = [
   'CHANGELOG.md',
+  'DATA-NOTICE.md',
   'LICENSE',
   'README.md',
   'analysis_options.yaml',

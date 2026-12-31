@@ -102,8 +102,10 @@ The version is written in two places that must agree: `pubspec.yaml` and
 
 A release is a deliberate step taken by a maintainer. Nothing publishes on its own.
 
-1. The data license is resolved in the data repository.
-2. Replace `LICENSE`, which is a placeholder, with the chosen license.
+1. The status of the bundled dataset is settled in the data repository, the
+   new `data/dataset.json` is synced here, and `DATA-NOTICE.md` says so. The MIT
+   License of the software does not cover the dataset.
+2. `LICENSE` is the MIT License, and `DATA-NOTICE.md` is present.
 3. In `pubspec.yaml`, remove `publish_to: none`.
 4. Set the version in `pubspec.yaml` and `TanzaniaGeo.version`, date its section
    in `CHANGELOG.md`, and remove the "not published" notice from `README.md`.
